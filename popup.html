@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MindShift</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 320px;
+      background: #0f1117;
+      color: #e8e6f0;
+      font-family: 'Courier New', monospace;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e2030;
+    }
+    header h1 { font-size: 13px; letter-spacing: 0.1em; color: #7c6af7; text-transform: uppercase; }
+
+    .stat-box {
+      background: #171923;
+      border: 1px solid #1e2030;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .stat-label { font-size: 10px; color: #555870; text-transform: uppercase; letter-spacing: 0.1em; }
+    .stat-value { font-size: 20px; color: #7c6af7; margin-top: 4px; }
+
+    section { margin-bottom: 18px; }
+
+    .section-label {
+      font-size: 10px;
+      color: #555870;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .topic-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      background: #171923;
+      border: 1px solid #1e2030;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 12px;
+      color: #9d9bb8;
+      user-select: none;
+    }
+    .topic-chip:hover { border-color: #7c6af7; color: #e8e6f0; }
+    .topic-chip.active {
+      background: #1a1730;
+      border-color: #7c6af7;
+      color: #c8c4f0;
+    }
+    .topic-chip .chip-icon { font-size: 14px; }
+
+    .goal-input {
+      width: 100%;
+      background: #171923;
+      border: 1px solid #1e2030;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #e8e6f0;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      resize: none;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .goal-input:focus { border-color: #7c6af7; }
+    .goal-input::placeholder { color: #3a3d55; }
+
+    .save-btn {
+      width: 100%;
+      background: #7c6af7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background 0.15s;
+    }
+    .save-btn:hover { background: #6a57e8; }
+
+    .saved-msg {
+      font-size: 11px;
+      color: #7c6af7;
+      text-align: center;
+      margin-top: 8px;
+      height: 14px;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>⚡</span>
+    <h1>MindShift Settings</h1>
+  </header>
+
+  <div class="stat-box">
+    <div class="stat-label">Time redirected today</div>
+    <div class="stat-value" id="time-display">0m 0s</div>
+  </div>
+
+  <section>
+    <div class="section-label">Pick your topics</div>
+    <div class="topics-grid" id="topics-grid">
+      <div class="topic-chip" data-topic="history"><span class="chip-icon">🏛️</span> History</div>
+      <div class="topic-chip" data-topic="science"><span class="chip-icon">🔬</span> Science</div>
+      <div class="topic-chip" data-topic="geography"><span class="chip-icon">🌍</span> Geography</div>
+      <div class="topic-chip" data-topic="general"><span class="chip-icon">🎲</span> General</div>
+      <div class="topic-chip" data-topic="computers"><span class="chip-icon">💻</span> Computers</div>
+      <div class="topic-chip" data-topic="mathematics"><span class="chip-icon">➗</span> Mathematics</div>
+      <div class="topic-chip" data-topic="books"><span class="chip-icon">📚</span> Books</div>
+      <div class="topic-chip" data-topic="film"><span class="chip-icon">🎬</span> Film</div>
+      <div class="topic-chip" data-topic="music"><span class="chip-icon">🎵</span> Music</div>
+      <div class="topic-chip" data-topic="sports"><span class="chip-icon">⚽</span> Sports</div>
+      <div class="topic-chip" data-topic="python"><span class="chip-icon">🐍</span> Python</div>
+      <div class="topic-chip" data-topic="javascript"><span class="chip-icon">🟨</span> JavaScript</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Today's goal (optional)</div>
+    <textarea class="goal-input" id="goal-input" rows="2" placeholder="e.g. Finish the project proposal by 5pm"></textarea>
+  </section>
+
+  <button class="save-btn" id="save-btn">Save Preferences</button>
+  <div class="saved-msg" id="saved-msg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
